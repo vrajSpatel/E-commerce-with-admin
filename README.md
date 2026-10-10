@@ -31,7 +31,10 @@ You need Node.js 22+ and MongoDB running locally (or a MongoDB Atlas connection 
 npm run install:all
 cp server/.env.example server/.env
 cp client/.env.example client/.env
+npm run seed
 ```
+
+`npm run seed` deletes and refills the store's data: 5 categories, 30 products, an admin (from `ADMIN_EMAIL` / `ADMIN_PASSWORD`), a demo customer (`demo@example.com` / `demo12345`) and 50 sample orders from the last 30 days.
 
 Then start each app in its own terminal:
 
@@ -51,6 +54,8 @@ Check http://localhost:5050/api/health. You should see `"status": "ok"`.
 | --- | --- |
 | `PORT` | Port the API listens on (default 5050) |
 | `MONGODB_URI` | MongoDB connection string |
+| `ADMIN_EMAIL` | Email of the admin account created by `npm run seed` |
+| `ADMIN_PASSWORD` | Password of that admin account (8+ characters) |
 
 **client/.env**
 
