@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+dist/
+out/
+coverage/
+
+# env files: real secrets stay local, the example files are committed
+.env
+.env.*
+!.env.example
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# private study notes and the build spec (not part of the public repo)
+learned-with-me/
+ecommerce-store-spec.md
