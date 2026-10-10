@@ -46,6 +46,11 @@ npm run dev:admin
 
 Check http://localhost:5050/api/health. You should see `"status": "ok"`.
 
+- Storefront: http://localhost:3000 (log in as the demo customer)
+- Admin panel: http://localhost:5173/admin/ (log in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`)
+
+In development both apps run on `localhost`, and browsers share cookies across ports, so logging in on one app logs you in on the other too.
+
 ## Environment variables
 
 **server/.env**
@@ -56,6 +61,7 @@ Check http://localhost:5050/api/health. You should see `"status": "ok"`.
 | `MONGODB_URI` | MongoDB connection string |
 | `ADMIN_EMAIL` | Email of the admin account created by `npm run seed` |
 | `ADMIN_PASSWORD` | Password of that admin account (8+ characters) |
+| `SESSION_SECRET` | Long random string used to sign login cookies. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 
 **client/.env**
 
@@ -65,4 +71,4 @@ Check http://localhost:5050/api/health. You should see `"status": "ok"`.
 
 ## Roadmap
 
-See `incomplete.md` (added later in the build).
+Known gaps and planned work are listed in [incomplete.md](incomplete.md).

@@ -1,12 +1,11 @@
+import { apiGet } from "@/lib/api";
+
 // Placeholder home page. The real storefront replaces it in Step 4.
 // This is a server component: it runs on the Next.js server, so it can call
 // the API directly and send finished HTML to the browser.
-const API_URL = process.env.API_URL || "http://localhost:5050";
-
 async function getHealth() {
   try {
-    const res = await fetch(`${API_URL}/api/health`, { cache: "no-store" });
-    return await res.json();
+    return await apiGet("/api/health");
   } catch {
     return { status: "error" };
   }
