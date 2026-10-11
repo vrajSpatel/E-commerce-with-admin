@@ -21,10 +21,12 @@ const productSchema = new mongoose.Schema(
 );
 
 // Indexes for the product list's filters and sorts, so MongoDB can find
-// matching products without scanning the whole collection.
+// matching products without scanning the whole collection. The sort indexes
+// include _id because every sort uses _id as a tiebreaker (see lib/products.js);
+// an index on createdAt alone can't return documents in that exact order.
 productSchema.index({ category: 1 });
-productSchema.index({ priceCents: 1 });
-productSchema.index({ createdAt: -1 });
+productSchema.index({ priceCents: 1, _id: 1 }); // read backwards for "price high to low"
+productSchema.index({ createdAt: -1, _id: -1 });
 // Text index: lets name search run inside MongoDB with $text.
 productSchema.index({ name: "text" });
 
