@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/api";
 import LogoutButton from "./LogoutButton";
+import CartLink from "./CartLink";
 
 // Server component: asks the API who is logged in before sending the HTML,
 // so the header is already correct on first paint (no flicker).
@@ -19,6 +20,7 @@ export default async function SiteHeader() {
           <Link href="/products" className="font-medium text-zinc-700 hover:text-zinc-900">
             Shop
           </Link>
+          <CartLink />
           {user ? (
             <>
               <span className="text-zinc-600">Hi, {firstName}</span>

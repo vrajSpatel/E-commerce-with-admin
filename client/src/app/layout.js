@@ -1,5 +1,6 @@
 import { Geist } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
+import { CartProvider } from "@/cart/CartContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,8 +21,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <SiteHeader />
-        {children}
+        {/* A client component can wrap server components: the header and
+            pages are still rendered on the server and passed in as children. */}
+        <CartProvider>
+          <SiteHeader />
+          {children}
+        </CartProvider>
       </body>
     </html>
   );

@@ -2,6 +2,13 @@
 
 A running list of known gaps, so nothing is hidden. The payment gateway section is added with checkout.
 
+## Cart (to do)
+
+The cart lives in the browser's `localStorage` and keeps a copy of each product's name, price and stock from when it was added. Checkout ignores those copies and re-reads prices and stock from the database, so this is only about what the cart page *shows*:
+
+- **Refresh cart data.** If an admin changes a price or stock, or deactivates a product, the cart page keeps showing the old values until checkout. Add an endpoint that returns current price, stock and availability for a list of product ids, call it when the cart page opens, and tell the customer what changed.
+- **Sync across tabs and devices.** A cart change in one tab shows in another only after a reload (listen for the `storage` event), and the cart isn't saved to the customer's account.
+
 ## Security hardening (to do)
 
 Login works with bcrypt-hashed passwords and a signed, httpOnly, SameSite=Lax session cookie. These production-grade extras are not built yet:

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { apiGet } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
 import StockStatus from "@/components/StockStatus";
+import AddToCartButton from "@/components/AddToCartButton";
 
 // generateMetadata and the page both need the product. cache() makes the
 // second call during the same request reuse the first call's result, so
@@ -72,8 +73,8 @@ export default async function ProductPage({ params }) {
           <div className="mt-2">
             <StockStatus stock={product.stock} />
           </div>
+          <AddToCartButton product={product} />
           <p className="mt-6 leading-relaxed text-zinc-700">{product.description}</p>
-          {/* The "Add to cart" button arrives with the cart in Step 5. */}
         </div>
       </div>
     </main>
