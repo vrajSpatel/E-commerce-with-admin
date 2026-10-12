@@ -1,5 +1,8 @@
 import Product from "../models/Product.js";
 import Category from "../models/Category.js";
+import Order from "../models/Order.js";
+import { HttpError } from "./errors.js";
+import { slugify } from "./slugify.js";
 
 // Each sort ends with _id so products with the same price or date always
 // come back in the same order. Without it, pagination could show a product
@@ -77,4 +80,70 @@ function emptyPage(page, limit) {
 export async function getProductBySlug(slug) {
   const product = await Product.findOne({ slug, isActive: true }).populate("category", "name slug").lean();
   return product ? toPublicProduct(product) : null;
+}
+
+// ---- Admin ----
+
+// Admins also see whether a product is active.
+function toAdminProduct(product) {
+  return { ...toPublicProduct(product), isActive: product.isActive };
+}
+
+// All products, active or not, sorted by name. The optional search uses
+// the same text index as the storefront.
+export async function listProductsForAdmin(q) {
+  const filter = q ? { $text: { $search: q } } : {};
+  const products = await Product.find(filter).sort({ name: 1 }).populate("category", "name slug").lean();
+  return products.map(toAdminProduct);
+}
+
+export async function getProductForAdmin(id) {
+  const product = await Product.findById(id).populate("category", "name slug").lean();
+  if (!product) throw new HttpError(404, "Product not found");
+  return toAdminProduct(product);
+}
+
+// The form sends the category's slug; the product stores its _id.
+async function findCategoryId(slug) {
+  const category = await Category.findOne({ slug }).lean();
+  if (!category) throw new HttpError(400, "Choose a valid category");
+  return category._id;
+}
+
+export async function createProduct(input) {
+  const category = await findCategoryId(input.category);
+  try {
+    const product = await Product.create({ ...input, category, slug: slugify(input.name) });
+    return getProductForAdmin(product._id);
+  } catch (error) {
+    // The slug is unique, so two products can't have the same name.
+    if (error.code === 11000) throw new HttpError(409, "A product with this name already exists");
+    throw error;
+  }
+}
+
+// The slug stays the same when the name changes, so links that customers
+// already shared keep working.
+export async function updateProduct(id, input) {
+  const category = await findCategoryId(input.category);
+  const product = await Product.findByIdAndUpdate(id, { ...input, category });
+  if (!product) throw new HttpError(404, "Product not found");
+  return getProductForAdmin(id);
+}
+
+// Products that appear in any order are only deactivated (hidden from the
+// store), so old orders still point at a real product. Products nobody
+// ordered can be deleted for real.
+export async function removeProduct(id) {
+  const hasOrders = await Order.exists({ "items.product": id });
+
+  if (hasOrders) {
+    const product = await Product.findByIdAndUpdate(id, { isActive: false });
+    if (!product) throw new HttpError(404, "Product not found");
+    return "deactivated";
+  }
+
+  const product = await Product.findByIdAndDelete(id);
+  if (!product) throw new HttpError(404, "Product not found");
+  return "deleted";
 }

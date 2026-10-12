@@ -61,6 +61,7 @@ In development both apps run on `localhost`, and browsers share cookies across p
 | `MONGODB_URI` | MongoDB connection string |
 | `ADMIN_EMAIL` | Email of the admin account created by `npm run seed` |
 | `ADMIN_PASSWORD` | Password of that admin account (8+ characters) |
+| `LOW_STOCK_THRESHOLD` | Products with this many pairs or fewer are highlighted as low stock in the admin panel (default 5) |
 | `SESSION_SECRET` | Long random string used to sign login cookies. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 
 **client/.env**

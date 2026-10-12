@@ -23,3 +23,24 @@ export const productQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(1000).catch(1),
   limit: z.coerce.number().int().min(1).max(24).catch(PAGE_SIZE),
 });
+
+// What the admin form sends to create or edit a product. Unlike the URL
+// filters above, mistakes here are reported back so the admin can fix them.
+export const productInputSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name is too long"),
+  description: z.string().trim().min(1, "Description is required").max(2000, "Description is too long"),
+  priceCents: z
+    .number({ error: "Enter a price" })
+    .int("Price must be in whole cents")
+    .min(0, "Price can't be negative")
+    .max(1000000, "Price is too high"),
+  stock: z
+    .number({ error: "Enter the stock" })
+    .int("Stock must be a whole number")
+    .min(0, "Stock can't be negative")
+    .max(100000, "Stock is too high"),
+  // Only http/https links, so something like "javascript:..." can't be saved.
+  imageUrl: z.url({ protocol: /^https?$/, error: "Enter a valid image URL (http or https)" }),
+  category: z.string().trim().min(1, "Choose a category"), // the category's slug
+  isActive: z.boolean(),
+});

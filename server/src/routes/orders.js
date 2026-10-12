@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { requireUser } from "../middleware/auth.js";
-import { placeOrderSchema, orderIdSchema } from "../validation/orders.js";
+import { placeOrderSchema } from "../validation/orders.js";
+import { objectIdSchema } from "../validation/common.js";
 import { checkout, listOrdersForUser, getOrderForUser, toPublicOrder } from "../lib/orders.js";
 import { HttpError } from "../lib/errors.js";
 
@@ -24,7 +25,7 @@ router.get("/", async (req, res) => {
 
 // GET /api/orders/:id: one of the logged-in customer's orders
 router.get("/:id", async (req, res) => {
-  const id = orderIdSchema.safeParse(req.params.id);
+  const id = objectIdSchema.safeParse(req.params.id);
   const order = id.success ? await getOrderForUser(id.data, req.user._id) : null;
   if (!order) throw new HttpError(404, "Order not found");
   res.json({ order: toPublicOrder(order) });

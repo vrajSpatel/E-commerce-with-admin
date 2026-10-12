@@ -1,6 +1,5 @@
 import { z } from "zod";
-
-const objectId = z.string().regex(/^[0-9a-f]{24}$/i, "Invalid product id");
+import { objectIdSchema as objectId } from "./common.js";
 const text = (label, max) => z.string().trim().min(1, `${label} is required`).max(max, `${label} is too long`);
 
 // What the browser may send to place an order: product ids, quantities and
@@ -31,5 +30,3 @@ export const placeOrderSchema = z.object({
       .max(12, "Postal code is too long"),
   }),
 });
-
-export const orderIdSchema = objectId;

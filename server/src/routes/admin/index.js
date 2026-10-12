@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { requireAdmin } from "../../middleware/auth.js";
+import productRoutes from "./products.js";
 
 const router = Router();
 
@@ -7,6 +8,6 @@ const router = Router();
 // without passing the check, even if someone forgets to add it to one.
 router.use(requireAdmin);
 
-// Admin routes (products, orders, reports) are mounted here in later steps.
+router.use("/products", productRoutes);
 
 export default router;

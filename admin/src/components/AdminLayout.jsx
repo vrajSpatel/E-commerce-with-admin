@@ -19,6 +19,9 @@ export default function AdminLayout() {
               <NavLink to="/" end className={navLinkClass}>
                 Dashboard
               </NavLink>
+              <NavLink to="/products" className={navLinkClass}>
+                Products
+              </NavLink>
             </nav>
           </div>
           <div className="flex items-center gap-4 text-sm">
