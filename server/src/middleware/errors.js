@@ -9,12 +9,14 @@ export function notFound(req, res) {
 // In Express 5, an error thrown (or a rejected promise) inside any async
 // route ends up here automatically.
 export function errorHandler(err, req, res, next) {
-  // Invalid input: send each field's first message, e.g. { email: "Enter a valid email" }
+  // Invalid input: send each field's first message, keyed by its path, e.g.
+  // { email: "Enter a valid email" } or { "shipping.city": "City is required" }
   if (err instanceof z.ZodError) {
-    const { fieldErrors } = z.flattenError(err);
-    const fields = Object.fromEntries(
-      Object.entries(fieldErrors).map(([field, messages]) => [field, messages[0]])
-    );
+    const fields = {};
+    for (const issue of err.issues) {
+      const path = issue.path.join(".") || "form";
+      fields[path] ??= issue.message;
+    }
     return res.status(400).json({ error: "Please check the highlighted fields", fields });
   }
 

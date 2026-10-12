@@ -23,7 +23,10 @@ export default async function SiteHeader() {
           <CartLink />
           {user ? (
             <>
-              <span className="text-zinc-600">Hi, {firstName}</span>
+              <Link href="/orders" className="font-medium text-zinc-700 hover:text-zinc-900">
+                My orders
+              </Link>
+              <span className="hidden text-zinc-600 sm:inline">Hi, {firstName}</span>
               <LogoutButton />
             </>
           ) : (
